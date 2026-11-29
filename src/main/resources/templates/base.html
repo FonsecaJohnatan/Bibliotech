@@ -1,28 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head th:fragment="head(titulo)">
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title th:text="${titulo} + ' | BiblioTech'">BiblioTech</title>
-	<link rel="stylesheet" th:href="@{/css/estilo.css}">
-</head>
-<body>
-	<header th:fragment="header">
-		<nav aria-label="Menu principal">
-			<a class="marca" th:href="@{/home}">BiblioTech</a>
-			<a th:href="@{/livro}">Livros</a>
-			<a th:if="${autenticado}" th:href="@{/meus-emprestimos}">Meus empréstimos</a>
-			<a th:if="${podeGerenciar}" th:href="@{/autor}">Autores</a>
-			<a th:if="${podeGerenciar}" th:href="@{/categoria}">Categorias</a>
-			<a th:if="${podeGerenciar}" th:href="@{/exemplar}">Exemplares</a>
-			<a th:if="${podeGerenciar}" th:href="@{/usuario}">Usuários</a>
-			<a th:if="${podeGerenciar}" th:href="@{/emprestimo}">Empréstimos</a>
-			<a th:unless="${autenticado}" th:href="@{/login}">Entrar</a>
-			<form class="sair" th:if="${autenticado}" th:action="@{/sair}" method="post">
-				<button type="submit">Sair</button>
-			</form>
-		</nav>
-	</header>
-	<h1 th:fragment="titulo(valor)" th:text="${valor}">Título</h1>
-</body>
+	<head th:fragment="head(titulo)">
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title th:text="${titulo} + ' | BiblioTech'">BiblioTech</title>
+		<link rel="stylesheet" th:href="@{/css/estilo.css}" />
+		<script defer th:src="@{/js/telas.js}"></script>
+	</head>
+	<body>
+		<header th:fragment="header" class="cabecalho" th:classappend="${autenticado} ? 'com-menu'">
+			<div class="barra-superior">
+				<button
+					th:if="${autenticado}"
+					id="alternar-menu"
+					class="alternar-menu"
+					type="button"
+					aria-controls="menu-lateral"
+					aria-expanded="true"
+					aria-label="Recolher menu"
+					title="Recolher menu"
+				>
+					<span aria-hidden="true">☰</span>
+				</button>
+				<a class="marca" th:href="@{/home}">BiblioTech</a>
+				<a th:unless="${autenticado}" th:href="@{/login}">Entrar</a>
+				<div class="conta-menu" th:if="${autenticado}">
+					<span class="nome-usuario" th:text="${nomeUsuario}"></span>
+					<form class="sair" th:action="@{/sair}" method="post">
+						<button type="submit">Sair</button>
+					</form>
+				</div>
+			</div>
+			<nav th:if="${autenticado}" id="menu-lateral" class="menu-lateral" aria-label="Menu principal">
+				<div class="links-menu">
+					<a th:href="@{/home}" title="Catálogo" aria-label="Catálogo">
+						<img class="icone-menu" th:src="@{/img/icones/catalogo.png}" alt="" width="24" height="24" />
+						<span class="texto-menu">Catálogo</span>
+					</a>
+					<a th:href="@{/meus-emprestimos}" title="Meus empréstimos" aria-label="Meus empréstimos">
+						<img class="icone-menu" th:src="@{/img/icones/meus-emprestimos.png}" alt="" width="24" height="24" />
+						<span class="texto-menu">Meus empréstimos</span>
+					</a>
+					<a th:if="${podeGerenciar}" th:href="@{/emprestimo}" title="Empréstimos" aria-label="Empréstimos">
+						<img class="icone-menu" th:src="@{/img/icones/emprestimos.png}" alt="" width="24" height="24" />
+						<span class="texto-menu">Empréstimos</span>
+					</a>
+					<a th:if="${podeGerenciar}" th:href="@{/livro}" title="Livros" aria-label="Livros">
+						<img class="icone-menu" th:src="@{/img/icones/livros.png}" alt="" width="24" height="24" />
+						<span class="texto-menu">Livros</span>
+					</a>
+					<a th:if="${podeGerenciar}" th:href="@{/exemplar}" title="Exemplares" aria-label="Exemplares">
+						<img class="icone-menu" th:src="@{/img/icones/exemplares.png}" alt="" width="24" height="24" />
+						<span class="texto-menu">Exemplares</span>
+					</a>
+					<a th:if="${podeGerenciar}" th:href="@{/autor}" title="Autores" aria-label="Autores">
+						<img class="icone-menu" th:src="@{/img/icones/autores.png}" alt="" width="24" height="24" />
+						<span class="texto-menu">Autores</span>
+					</a>
+					<a th:if="${podeGerenciar}" th:href="@{/categoria}" title="Categorias" aria-label="Categorias">
+						<img class="icone-menu" th:src="@{/img/icones/categorias.png}" alt="" width="24" height="24" />
+						<span class="texto-menu">Categorias</span>
+					</a>
+					<a th:if="${administrador}" th:href="@{/usuario}" title="Usuários" aria-label="Usuários">
+						<img class="icone-menu" th:src="@{/img/icones/usuarios.png}" alt="" width="24" height="24" />
+						<span class="texto-menu">Usuários</span>
+					</a>
+				</div>
+			</nav>
+			<button th:if="${autenticado}" class="fundo-menu" type="button" tabindex="-1" aria-label="Fechar menu"></button>
+		</header>
+		<h1 th:fragment="titulo(valor)" th:text="${valor}">Título</h1>
+	</body>
 </html>

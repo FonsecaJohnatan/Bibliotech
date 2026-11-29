@@ -1,4 +1,4 @@
-package br.edu.bibliotech.security;
+package br.edu.bibliotech.config;
 
 import br.edu.bibliotech.model.Perfil;
 import br.edu.bibliotech.model.Usuario;
@@ -19,9 +19,7 @@ public class AdministradorInicial implements ApplicationRunner {
     private final String email;
     private final String senha;
 
-    public AdministradorInicial(UsuarioRepository usuarios, UsuarioService servico,
-            @Value("${bibliotech.admin.email:}") String email,
-            @Value("${bibliotech.admin.senha:}") String senha) {
+    public AdministradorInicial(UsuarioRepository usuarios, UsuarioService servico, @Value("${bibliotech.admin.email:}") String email, @Value("${bibliotech.admin.senha:}") String senha) {
         this.usuarios = usuarios;
         this.servico = servico;
         this.email = email;
@@ -35,6 +33,7 @@ public class AdministradorInicial implements ApplicationRunner {
         }
 
         String emailNormalizado = email.toLowerCase(Locale.ROOT);
+
         if (usuarios.findByEmail(emailNormalizado).isPresent()) {
             throw new IllegalStateException("O e-mail do administrador inicial já pertence a outro usuário");
         }

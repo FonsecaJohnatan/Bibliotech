@@ -71,7 +71,7 @@ public class LivroController {
 			return "livro/formulario";
 		}
 
-		return "redirect:/home";
+		return "redirect:/livro";
 	}
 
 	@GetMapping("/{id}/editar")
@@ -94,8 +94,7 @@ public class LivroController {
 	}
 
 	@PostMapping("/{id}")
-	public String atualizar(@PathVariable Long id, @Valid RequisicaoNovoLivro requisicao,
-			BindingResult result, Model model) {
+	public String atualizar(@PathVariable Long id, @Valid RequisicaoNovoLivro requisicao, BindingResult result, Model model) {
 		this.livroService.buscarPorId(id);
 		model.addAttribute("id", id);
 
@@ -113,7 +112,7 @@ public class LivroController {
 			return "livro/formulario";
 		}
 
-		return "redirect:/home";
+		return "redirect:/livro";
 	}
 
 	private void carregarOpcoes(Model model) {
