@@ -25,8 +25,7 @@ public class LoginController {
     }
 
     @PostMapping("/login")
-    public String entrar(@RequestParam(defaultValue = "") String email,
-            @RequestParam(defaultValue = "") String password, HttpServletRequest requisicao) {
+    public String entrar(@RequestParam(defaultValue = "") String email, @RequestParam(defaultValue = "") String password, HttpServletRequest requisicao) {
         Usuario usuario = usuarioService.autenticar(email, password);
 
         if (usuario == null) {

@@ -31,12 +31,10 @@ public class ExemplarController {
 	private LivroService livroService;
 
 	@GetMapping
-	public String listar(@RequestParam(required = false) Long livroId,
-            @RequestParam(required = false) StatusExemplar status, Model model) {
+	public String listar(@RequestParam(required = false) Long livroId, @RequestParam(required = false) StatusExemplar status, Model model) {
         List<Exemplar> exemplares = livroId == null ? exemplarService.listar() : exemplarService.listarPorLivro(livroId);
-        model.addAttribute("exemplares", exemplares.stream()
-                .filter(exemplar -> status == null || exemplar.getStatus() == status)
-                .toList());
+        
+		model.addAttribute("exemplares", exemplares.stream().filter(exemplar -> status == null || exemplar.getStatus() == status).toList());
         model.addAttribute("status", status);
 
 		model.addAttribute("livroId", livroId);
@@ -84,8 +82,7 @@ public class ExemplarController {
 	}
 
 	@PostMapping("/{id}")
-	public String atualizar(@PathVariable Long id, @Valid RequisicaoNovoExemplar requisicao,
-			BindingResult result, Model model) {
+	public String atualizar(@PathVariable Long id, @Valid RequisicaoNovoExemplar requisicao, BindingResult result, Model model) {
 		this.exemplarService.buscarPorId(id);
 		model.addAttribute("id", id);
 

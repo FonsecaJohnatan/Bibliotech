@@ -107,8 +107,7 @@ public class ExemplarService {
 
         String codigoTombo = dados.getCodigoTombo();
 
-        boolean codigoInvalido = codigoTombo == null || codigoTombo.isBlank()
-                || codigoTombo.strip().length() > 20;
+        boolean codigoInvalido = codigoTombo == null || codigoTombo.isBlank() || codigoTombo.strip().length() > 20;
 
         if (codigoInvalido) {
             throw new IllegalArgumentException("Código de tombo inválido");
@@ -187,8 +186,7 @@ public class ExemplarService {
     public Exemplar atualizar(Long id, Exemplar dados, StatusExemplar status) {
         Exemplar exemplar = buscarPorId(id);
         boolean mudancaDeStatus = status != null && status != exemplar.getStatus();
-        boolean envolveEmprestimo = status == StatusExemplar.EMPRESTADO
-                || exemplar.getStatus() == StatusExemplar.EMPRESTADO;
+        boolean envolveEmprestimo = status == StatusExemplar.EMPRESTADO || exemplar.getStatus() == StatusExemplar.EMPRESTADO;
 
         if (mudancaDeStatus && envolveEmprestimo) {
             throw new IllegalStateException("Registre o empréstimo ou a devolução para alterar o status Emprestado");

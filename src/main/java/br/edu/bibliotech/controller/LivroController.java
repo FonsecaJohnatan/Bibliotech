@@ -94,8 +94,7 @@ public class LivroController {
 	}
 
 	@PostMapping("/{id}")
-	public String atualizar(@PathVariable Long id, @Valid RequisicaoNovoLivro requisicao,
-			BindingResult result, Model model) {
+	public String atualizar(@PathVariable Long id, @Valid RequisicaoNovoLivro requisicao, BindingResult result, Model model) {
 		this.livroService.buscarPorId(id);
 		model.addAttribute("id", id);
 

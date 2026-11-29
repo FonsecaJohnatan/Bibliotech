@@ -21,10 +21,7 @@ public class HomeController {
     }
 
     @GetMapping({"/", "/home"})
-    public String home(@RequestParam(defaultValue = "") String busca,
-            @RequestParam(required = false) Long categoriaId,
-            @RequestParam(defaultValue = "false") boolean disponiveis,
-            @SessionAttribute(name = "usuarioLogado", required = false) UsuarioLogado usuario, Model model) {
+    public String home(@RequestParam(defaultValue = "") String busca, @RequestParam(required = false) Long categoriaId, @RequestParam(defaultValue = "false") boolean disponiveis, @SessionAttribute(name = "usuarioLogado", required = false) UsuarioLogado usuario, Model model) {
         if (usuario == null) {
             return "redirect:/login";
         }

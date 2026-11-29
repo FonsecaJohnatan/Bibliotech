@@ -128,12 +128,9 @@ public class EmprestimoController {
         carregarVerificacao(model, requisicao, usuarios, exemplares);
     }
 
-    private void carregarVerificacao(Model model, RequisicaoNovoEmprestimo requisicao,
-            List<Usuario> usuarios, List<Exemplar> exemplares) {
-        boolean usuarioExiste = usuarios.stream()
-                .anyMatch(usuario -> usuario.getId().equals(requisicao.getUsuarioId()));
-        boolean exemplarDisponivel = exemplares.stream()
-                .anyMatch(exemplar -> exemplar.getId().equals(requisicao.getExemplarId()));
+    private void carregarVerificacao(Model model, RequisicaoNovoEmprestimo requisicao, List<Usuario> usuarios, List<Exemplar> exemplares) {
+        boolean usuarioExiste = usuarios.stream().anyMatch(usuario -> usuario.getId().equals(requisicao.getUsuarioId()));
+        boolean exemplarDisponivel = exemplares.stream().anyMatch(exemplar -> exemplar.getId().equals(requisicao.getExemplarId()));
         var verificacao = usuarioExiste ? emprestimoService.verificarUsuario(requisicao.getUsuarioId()) : null;
 
         model.addAttribute("verificacao", verificacao);

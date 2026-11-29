@@ -52,8 +52,7 @@ public class LivroService {
 
     @Transactional(readOnly = true)
     public Livro buscarPorId(Long id) {
-        Livro livro = livroRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Livro não encontrado: " + id));
+        Livro livro = livroRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Livro não encontrado: " + id));
 
         Hibernate.initialize(livro.getExemplares());
         return livro;
@@ -138,8 +137,7 @@ public class LivroService {
 
         Long categoriaId = referencia.getId();
 
-        return categoriaRepository.findById(categoriaId)
-                .orElseThrow(() -> new EntityNotFoundException("Categoria não encontrada: " + categoriaId));
+        return categoriaRepository.findById(categoriaId).orElseThrow(() -> new EntityNotFoundException("Categoria não encontrada: " + categoriaId));
     }
 
     private Set<Autor> buscarAutores(Set<Autor> referencias) {
@@ -215,8 +213,7 @@ public class LivroService {
         boolean tituloEncontrado = livro.getTitulo().toLowerCase(Locale.ROOT).contains(termo);
         String isbnBuscado = termo.replaceAll("[\\s-]", "");
         boolean isbnEncontrado = !isbnBuscado.isBlank() && livro.getIsbn().contains(isbnBuscado);
-        boolean autorEncontrado = livro.getAutores().stream()
-                .anyMatch(autor -> autor.getNome().toLowerCase(Locale.ROOT).contains(termo));
+        boolean autorEncontrado = livro.getAutores().stream().anyMatch(autor -> autor.getNome().toLowerCase(Locale.ROOT).contains(termo));
 
         return tituloEncontrado || isbnEncontrado || autorEncontrado;
     }
